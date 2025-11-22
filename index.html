@@ -1,30 +1,57 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Моя первая страничка на GitHub Pages</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f0f4ff;
-            text-align: center;
-            padding: 50px;
-        }
-        .card {
-            background: white;
-            max-width: 500px;
-            margin: auto;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image to PDF Converter</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="card">
-        <h1>Test page 🎉</h1>
-        <p>Test GitHub Pages.</p>
-    </div>
+
+<div class="container">
+
+    <!-- SECTION 1 — Загрузка файлов -->
+    <section class="block">
+        <h2>📸 Загрузка изображений</h2>
+        <input type="file" id="imageUpload" accept="image/png, image/jpeg" multiple />
+        <p class="note">Можно загрузить несколько изображений</p>
+    </section>
+
+    <!-- SECTION 2 — Настройки -->
+    <section class="block">
+        <h2>⚙️ Настройки параметров</h2>
+
+        <label>Коэффициент сжатия (alpha): <span id="alphaValue">0.75</span></label>
+        <input type="range" id="alpha" min="0.1" max="1" step="0.01" value="0.75" />
+
+        <label>Качество изображения: <span id="qualityValue">75</span></label>
+        <input type="range" id="quality" min="10" max="100" step="1" value="75" />
+
+        <button id="convertBtn">🚀 Создать PDF</button>
+    </section>
+
+    <!-- SECTION 3 — Результат -->
+    <section class="block">
+        <h2>📥 Результат</h2>
+        <div id="resultArea">
+            <p class="placeholder">Здесь появится ссылка на скачивание PDF</p>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const alphaSlider = document.getElementById("alpha");
+    const qualitySlider = document.getElementById("quality");
+
+    alphaSlider.oninput = () => {
+        document.getElementById("alphaValue").innerText = alphaSlider.value;
+    };
+
+    qualitySlider.oninput = () => {
+        document.getElementById("qualityValue").innerText = qualitySlider.value;
+    };
+</script>
+
 </body>
 </html>
