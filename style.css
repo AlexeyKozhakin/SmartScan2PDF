@@ -61,6 +61,11 @@ button:hover {
     background: #345ee8;
 }
 
+button:disabled {
+    background: #a7b5f3;
+    cursor: not-allowed;
+}
+
 #resultArea {
     min-height: 60px;
     display: flex;
@@ -69,4 +74,81 @@ button:hover {
 
 .placeholder {
     color: #777;
+}
+
+.images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.image-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    background: #fafafa;
+}
+
+.image-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.image-name {
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.image-dims,
+.image-size {
+    color: #666;
+    font-size: 14px;
+    margin: 4px 0;
+}
+
+.summary {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #ececec;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.summary-label {
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+.result-area {
+    flex-direction: column;
+    justify-content: center;
+}
+
+.status-message {
+    margin-top: 10px;
+    color: #4a78f2;
+    font-size: 14px;
+}
+
+.success {
+    color: #11a44c;
+    margin: 0;
+}
+
+.error {
+    color: #d64545;
+    margin: 0;
+}
+
+.manual-link {
+    margin-top: 10px;
+    display: inline-block;
+    color: #4a78f2;
+    text-decoration: underline;
 }
